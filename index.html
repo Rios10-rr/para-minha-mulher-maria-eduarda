@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rios ❤️ Eduarda</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#0f0f0f;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    min-height:100vh;
+    padding:20px 0;
+}
+
+/* CAIXA ESTILO CELULAR */
+.phone{
+    width:100%;
+    max-width:390px;
+    height:90vh;
+    background:#111;
+    border-radius:28px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* FOTO EM TAMANHO REAL */
+.background{
+    position:absolute;
+    inset:0;
+    background-size:contain;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-color:#111;
+    transition:background-image 0.8s ease-in-out;
+    z-index:1;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.10);
+    z-index:2;
+}
+
+/* FLORES CAINDO */
+.flowers{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:3;
+    pointer-events:none;
+}
+
+.flower{
+    position:absolute;
+    top:-40px;
+    font-size:18px;
+    animation:fall linear infinite;
+    opacity:0.85;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-40px) translateX(0) rotate(0deg);
+    }
+    100%{
+        transform:translateY(100vh) translateX(30px) rotate(360deg);
+    }
+}
+
+/* TOPO */
+.container{
+    position:relative;
+    z-index:4;
+    text-align:center;
+    padding-top:18px;
+}
+
+h1{
+    font-size:2.2rem;
+    animation:bounce 2s infinite;
+}
+
+/* CARROSSEL */
+.carousel{
+    position:absolute;
+    left:0;
+    bottom:14px;
+    width:100%;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:12px;
+    z-index:4;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+}
+
+.carousel::-webkit-scrollbar{
+    display:none;
+}
+
+.carousel img{
+    flex:0 0 auto;
+    width:72px;
+    height:110px;
+    object-fit:contain;
+    background:#111;
+    border-radius:10px;
+    cursor:pointer;
+    border:2px solid rgba(255,255,255,0.10);
+}
+
+/* BOTÃO */
+.music-btn{
+    position:absolute;
+    right:14px;
+    bottom:135px;
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:50%;
+    background:#ff1744;
+    color:#fff;
+    font-size:1rem;
+    cursor:pointer;
+    z-index:5;
+}
+
+/* ANIMAÇÃO */
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <div class="background" id="bg"></div>
+    <div class="overlay"></div>
+
+    <!-- FLORES -->
+    <div class="flowers" id="flowers"></div>
+
+    <div class="container">
+        <h1>❤️</h1>
+    </div>
+
+    <div class="carousel">
+        <img src="foto1.jpg" onclick="mudarFundo('foto1.jpg')">
+        <img src="foto2.jpg" onclick="mudarFundo('foto2.jpg')">
+        <img src="foto3.jpg" onclick="mudarFundo('foto3.jpg')">
+        <img src="foto4.jpg" onclick="mudarFundo('foto4.jpg')">
+        <img src="foto5.jpg" onclick="mudarFundo('foto5.jpg')">
+        <img src="foto6.jpg" onclick="mudarFundo('foto6.jpg')">
+        <img src="foto7.jpg" onclick="mudarFundo('foto7.jpg')">
+        <img src="foto8.jpg" onclick="mudarFundo('foto8.jpg')">
+        <img src="foto9.jpg" onclick="mudarFundo('foto9.jpg')">
+        <img src="foto10.jpg" onclick="mudarFundo('foto10.jpg')">
+        <img src="foto11.jpg" onclick="mudarFundo('foto11.jpg')">
+        <img src="foto12.jpg" onclick="mudarFundo('foto12.jpg')">
+        <img src="foto13.jpg" onclick="mudarFundo('foto13.jpg')">
+        <img src="foto14.jpg" onclick="mudarFundo('foto14.jpg')">
+        <img src="foto15.jpg" onclick="mudarFundo('foto15.jpg')">
+        <img src="foto16.jpg" onclick="mudarFundo('foto16.jpg')">
+        <img src="foto17.jpg" onclick="mudarFundo('foto17.jpg')">
+        <img src="foto18.jpg" onclick="mudarFundo('foto18.jpg')">
+        <img src="foto19.jpg" onclick="mudarFundo('foto19.jpg')">
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+    <audio id="music" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+let index = 0;
+
+const fotos = [
+    "foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg",
+    "foto6.jpg","foto7.jpg","foto8.jpg","foto9.jpg","foto10.jpg",
+    "foto11.jpg","foto12.jpg","foto13.jpg","foto14.jpg","foto15.jpg",
+    "foto16.jpg","foto17.jpg","foto18.jpg","foto19.jpg"
+];
+
+const bg = document.getElementById("bg");
+
+function trocarFundo(){
+    bg.style.backgroundImage = `url('${fotos[index]}')`;
+    index = (index + 1) % fotos.length;
+}
+
+function mudarFundo(foto){
+    bg.style.backgroundImage = `url('${foto}')`;
+}
+
+setInterval(trocarFundo, 3000);
+trocarFundo();
+
+function toggleMusic(){
+    const m = document.getElementById("music");
+    if(m.paused){
+        m.play();
+    }else{
+        m.pause();
+    }
+}
+
+/* FLORES CAINDO */
+const flowersContainer = document.getElementById("flowers");
+
+function criarFlor(){
+    const flor = document.createElement("div");
+    flor.classList.add("flower");
+    flor.innerHTML = "🌸";
+
+    flor.style.left = Math.random() * 100 + "%";
+    flor.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    flor.style.fontSize = (Math.random() * 12 + 14) + "px";
+    flor.style.opacity = Math.random() * 0.5 + 0.5;
+
+    flowersContainer.appendChild(flor);
+
+    setTimeout(() => {
+        flor.remove();
+    }, 8000);
+}
+
+setInterval(criarFlor, 500);
+</script>
+
+</body>
+</html>
